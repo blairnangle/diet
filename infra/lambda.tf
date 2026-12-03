@@ -20,6 +20,19 @@ resource "aws_iam_role_policy_attachment" "goodreads_logging" {
   policy_arn = aws_iam_policy.lambda_logging.arn
 }
 
+resource "aws_iam_role_policy" "goodreads_secrets_manager" {
+  name = "goodreads-secrets-manager"
+  role = aws_iam_role.goodreads.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "secretsmanager:GetSecretValue"
+      Resource = aws_secretsmanager_secret.goodreads_cookie.arn
+    }]
+  })
+}
+
 resource "aws_lambda_function" "letterboxd" {
   image_uri     = "${aws_ecr_repository.letterboxd.repository_url}:latest"
   function_name = "letterboxd"

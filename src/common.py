@@ -4,8 +4,6 @@ import os
 import boto3
 from botocore.exceptions import ClientError
 
-s3_client = boto3.client(service_name="s3")
-
 
 # The Lambda environment pre-configures a handler logging to stderr.
 # If a handler is already configured, `.basicConfig` does not execute.
@@ -18,6 +16,7 @@ def configure_logging():
 
 
 def upload_file(file_name: str, bucket: str, object_name=None):
+    s3_client = boto3.client(service_name="s3")
     if object_name is None:
         object_name = os.path.basename(file_name)
     try:

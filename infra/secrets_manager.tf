@@ -1,3 +1,14 @@
+# Goodreads (an empty cookie selects public fallback)
+
+resource "aws_secretsmanager_secret" "goodreads_cookie" {
+  name = "diet-goodreads-cookie"
+}
+
+resource "aws_secretsmanager_secret_version" "goodreads_cookie" {
+  secret_id     = aws_secretsmanager_secret.goodreads_cookie.id
+  secret_string = jsonencode({ cookie = var.goodreads_cookie })
+}
+
 # Instapaper
 
 resource "aws_secretsmanager_secret" "instapaper_oauth_consumer_id" {
