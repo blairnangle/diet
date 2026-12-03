@@ -7,6 +7,7 @@ resource "aws_lambda_function" "goodreads" {
   function_name = "goodreads"
   role          = aws_iam_role.goodreads.arn
   package_type  = "Image"
+  memory_size   = 512
   timeout       = 60
 }
 
@@ -38,6 +39,7 @@ resource "aws_lambda_function" "letterboxd" {
   function_name = "letterboxd"
   role          = aws_iam_role.letterboxd.arn
   package_type  = "Image"
+  memory_size   = 512
   timeout       = 60
 }
 
@@ -56,6 +58,7 @@ resource "aws_lambda_function" "instapaper" {
   function_name = "instapaper"
   role          = aws_iam_role.instapaper.arn
   package_type  = "Image"
+  memory_size   = 512
   timeout       = 60
 }
 
